@@ -67,7 +67,7 @@ import os
 
 from langchain_community.document_loaders import DirectoryLoader
 
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+# from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from langchain_huggingface import HuggingFaceEmbeddings
 
@@ -75,50 +75,61 @@ from langchain_community.vectorstores import FAISS
 
 from langchain_groq import ChatGroq
 
-from langchain_community.document_loaders import (
-    DirectoryLoader,
-    PyPDFLoader
-)
+# from langchain_community.document_loaders import (
+#     DirectoryLoader,
+#     PyPDFLoader
+# )
 
 # API KEY
 import os
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
-
 print("正在載入 AI 模型...")
 
-
-# 讀取 data 資料夾
-loader = DirectoryLoader(
-    "./data",
-    glob="**/*.pdf",
-    loader_cls=PyPDFLoader
-)
-
-documents = loader.load()
-
-
-# 切割文字
-text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=500,
-    chunk_overlap=50
-)
-
-texts = text_splitter.split_documents(documents)
-
-
-# Embedding
 embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
-
-# 建立向量資料庫
-db = FAISS.from_documents(
-    texts,
-    embeddings
+db = FAISS.load_local(
+    "vector_db",
+    embeddings,
+    allow_dangerous_deserialization=True
 )
+
+# print("正在載入 AI 模型...")
+
+
+# # 讀取 data 資料夾
+# loader = DirectoryLoader(
+#     "./data",
+#     glob="**/*.pdf",
+#     loader_cls=PyPDFLoader
+# )
+
+# documents = loader.load()
+
+
+# # 切割文字
+# text_splitter = RecursiveCharacterTextSplitter(
+#     chunk_size=500,
+#     chunk_overlap=50
+# )
+
+# texts = text_splitter.split_documents(documents)
+
+
+# # Embedding
+# embeddings = HuggingFaceEmbeddings(
+#     model_name="sentence-transformers/all-MiniLM-L6-v2"
+# )
+
+
+# # 建立向量資料庫
+# db = FAISS.from_documents(
+#     texts,
+#     embeddings
+# )
 
 
 # Groq
