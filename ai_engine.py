@@ -65,7 +65,7 @@ GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 import os
 
-from langchain_community.document_loaders import DirectoryLoader
+# from langchain_community.document_loaders import DirectoryLoader
 
 # from langchain_text_splitters import RecursiveCharacterTextSplitter
 
