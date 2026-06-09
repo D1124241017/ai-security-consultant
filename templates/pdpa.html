@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>個人資料保護法 PDPA</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei";
+}
+
+body{
+    background:#020817;
+    color:white;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px;
+}
+
+h1{
+    color:#00d4ff;
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    padding:35px;
+    margin-bottom:25px;
+    border-radius:20px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.card p{
+    line-height:2;
+}
+
+.ai-btn{
+    background:#06d4ff;
+    color:black;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.ai-btn:hover{
+    background:#38bdf8;
+}
+
+.result{
+    background:#08152f;
+    padding:25px;
+    margin-top:25px;
+    border-radius:15px;
+    white-space:pre-wrap;
+    line-height:1.8;
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>個人資料保護法（PDPA）</h1>
+
+<div class="card">
+<h2>法規名稱</h2>
+<p>
+個人資料保護法（Personal Data Protection Act）
+</p>
+</div>
+
+<div class="card">
+<h2>法規目的</h2>
+<p>
+保障個人資料之蒐集、處理及利用，
+避免人格權受到侵害，
+並促進個人資料合理使用。
+</p>
+</div>
+
+<div class="card">
+<h2>適用範圍</h2>
+<p>
+• 政府機關<br>
+• 民間企業<br>
+• 學校機構<br>
+• 醫療院所<br>
+• 金融機構
+</p>
+</div>
+
+<div class="card">
+<h2>個人資料定義</h2>
+<p>
+姓名、生日、身分證字號、
+聯絡方式、電子郵件、
+病歷資料、財務資料、
+生物特徵等可識別個人資訊。
+</p>
+</div>
+
+<div class="card">
+<h2>違規風險</h2>
+<p>
+• 個資外洩事件<br>
+• 高額罰鍰<br>
+• 商譽受損<br>
+• 法律責任
+</p>
+</div>
+
+<div class="card">
+<h2>企業遵循建議</h2>
+<p>
+• 建立個資管理制度<br>
+• 落實權限控管<br>
+• 定期教育訓練<br>
+• 資料加密保護<br>
+• 定期風險評估
+</p>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button class="ai-btn">
+🤖 AI分析個資法
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2>AI分析結果</h2>
+
+{{ ai_result }}
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="{% url 'law' %}" class="back">
+← 返回法規標準庫
+</a>
+
+</div>
+
+</body>
+</html>

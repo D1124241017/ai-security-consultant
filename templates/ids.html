@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>IDS</title>
+
+<style>
+
+body{
+    background:#020817;
+    color:white;
+    font-family:"Microsoft JhengHei";
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px;
+}
+
+h1{
+    color:#00d4ff;
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    padding:35px;
+    margin-bottom:25px;
+    border-radius:20px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.card p{
+    line-height:2;
+}
+
+.ai-btn{
+    background:#06d4ff;
+    color:black;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.result{
+    background:#08152f;
+    padding:25px;
+    margin-top:25px;
+    border-radius:15px;
+    white-space:pre-wrap;
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>IDS</h1>
+
+<div class="card">
+<h2>術語名稱</h2>
+<p>
+Intrusion Detection System
+<br>
+入侵偵測系統
+</p>
+</div>
+
+<div class="card">
+<h2>功能介紹</h2>
+<p>
+IDS 用來監控網路流量與系統行為，
+當發現異常活動或可疑攻擊時，
+立即發出警報通知管理人員。
+</p>
+</div>
+
+<div class="card">
+<h2>工作原理</h2>
+<p>
+• 封包監控<br>
+• 日誌分析<br>
+• 行為分析<br>
+• 特徵碼比對
+</p>
+</div>
+
+<div class="card">
+<h2>可偵測攻擊</h2>
+<p>
+• Port Scan<br>
+• SQL Injection<br>
+• XSS 攻擊<br>
+• 暴力破解<br>
+• 惡意程式活動
+</p>
+</div>
+
+<div class="card">
+<h2>導入優點</h2>
+<p>
+• 提早發現攻擊<br>
+• 提供事件紀錄<br>
+• 協助資安稽核<br>
+• 強化監控能力
+</p>
+</div>
+
+<div class="card">
+<h2>企業建議</h2>
+<p>
+建議與防火牆、
+WAF、SIEM 搭配使用，
+建立完整監控機制。
+</p>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button class="ai-btn">
+🤖 AI分析IDS
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2>AI分析結果</h2>
+
+{{ ai_result }}
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="/knowledge/terms/" class="back">
+← 返回術語庫
+</a>
+
+</div>
+
+</body>
+</html>

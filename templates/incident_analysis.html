@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>AI資安事件分析中心</title>
+
+<style>
+
+body{
+    background:#020817;
+    color:white;
+    font-family:"Microsoft JhengHei";
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    padding:40px;
+}
+
+.title{
+    color:#00d4ff;
+    font-size:48px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    border-radius:25px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#94a3b8;
+    margin-bottom:15px;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    background:#020817;
+
+    color:white;
+
+    border:1px solid rgba(0,212,255,.25);
+
+    border-radius:15px;
+
+    padding:15px;
+
+    font-size:18px;
+}
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+.btn{
+
+    background:#00d4ff;
+
+    color:black;
+
+    border:none;
+
+    padding:15px 35px;
+
+    border-radius:15px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.btn:hover{
+    opacity:.9;
+}
+
+.result{
+
+    margin-top:30px;
+
+    background:#08152f;
+
+    border-radius:25px;
+
+    padding:30px;
+
+    border:1px solid rgba(0,212,255,.2);
+}
+
+.back{
+
+    color:#00d4ff;
+
+    text-decoration:none;
+
+    display:inline-block;
+
+    margin-top:25px;
+}
+
+.back-home{
+    color:#00d4ff;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.back-home:visited{
+    color:#00d4ff;
+}
+
+.back-home:hover{
+    color:#38e8ff;
+}
+
+.back-home:active{
+    color:#00d4ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+
+🤖 AI資安事件分析中心
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="card">
+
+<h2>事件名稱</h2>
+
+<p>
+例如：員工收到可疑郵件、網站被大量登入、伺服器異常當機
+</p>
+
+<input
+type="text"
+name="event_name"
+placeholder="請輸入事件名稱">
+
+</div>
+
+<div class="card">
+
+<h2>問題描述</h2>
+
+<p>
+請詳細描述事件發生經過
+</p>
+
+<textarea
+name="description"
+placeholder="請輸入問題描述"></textarea>
+
+</div>
+
+<div class="card">
+
+<h2>異常現象</h2>
+
+<p>
+例如：電腦變慢、無法登入、CPU飆高、大量彈窗
+</p>
+
+<textarea
+name="symptom"
+placeholder="請輸入觀察到的異常現象"></textarea>
+
+</div>
+
+<div class="card">
+
+<h2>影響範圍</h2>
+
+<p>
+例如：單一電腦、財務部門、網站主機、整個公司
+</p>
+
+<textarea
+name="scope"
+placeholder="請輸入影響範圍"></textarea>
+
+</div>
+
+<div class="card">
+
+<h2>已採取措施</h2>
+
+<p>
+例如：已斷網、已重設密碼、已執行掃毒
+</p>
+
+<textarea
+name="action"
+placeholder="請輸入已採取措施"></textarea>
+
+</div>
+
+<button
+type="submit"
+class="btn">
+
+🤖 AI分析事件
+
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2 style="color:#00d4ff;">
+AI分析結果
+</h2>
+
+<hr style="margin:20px 0; border-color:#1e293b;">
+
+<div style="white-space:pre-wrap; line-height:1.9;">
+
+{{ ai_result }}
+
+</div>
+
+</div>
+
+{% endif %}
+
+<a href="/dashboard/" class="back-home">
+
+← 返回首頁
+
+</a>
+
+</div>
+
+</body>
+
+</html>

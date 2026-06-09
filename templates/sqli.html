@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>SQL Injection</title>
+
+<style>
+
+body{
+    background:#020817;
+    color:white;
+    font-family:"Microsoft JhengHei";
+    margin:0;
+}
+
+.container{
+    width:80%;
+    max-width:1100px;
+    margin:auto;
+    padding:40px 0;
+}
+
+h1{
+    color:#00d4ff;
+    font-size:52px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    padding:35px;
+    border-radius:20px;
+    margin-bottom:25px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.card p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+.ai-btn{
+
+    background:#06d4ff;
+
+    color:black;
+
+    border:none;
+
+    padding:16px 30px;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.ai-btn:hover{
+    opacity:.9;
+}
+
+.result{
+    background:#08152f;
+    padding:30px;
+    border-radius:15px;
+    margin-top:25px;
+    white-space:pre-wrap;
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+    display:inline-block;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL Injection</h1>
+
+<div class="card">
+
+<h2>攻擊名稱</h2>
+
+<p>SQL Injection</p>
+
+</div>
+
+<div class="card">
+
+<h2>攻擊描述</h2>
+
+<p>
+攻擊者利用網站未過濾的輸入欄位，
+將惡意 SQL 指令注入資料庫，
+進而讀取、修改或刪除資料。
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>常見攻擊方式</h2>
+
+<p>
+登入繞過<br>
+資料讀取<br>
+資料竄改<br>
+資料刪除
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>影響範圍</h2>
+
+<p>
+網站系統<br>
+ERP系統<br>
+CRM系統<br>
+會員管理平台
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>防禦措施</h2>
+
+<p>
+Prepared Statement<br>
+參數化查詢<br>
+輸入驗證<br>
+WAF 防火牆
+</p>
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button type="submit" class="ai-btn">
+🤖 AI分析攻擊手法
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2>AI分析結果</h2>
+
+{{ ai_result }}
+
+</div>
+
+{% endif %}
+
+<a href="/knowledge/attack/" class="back">
+← 返回攻擊手法庫
+</a>
+
+</div>
+
+</body>
+</html>

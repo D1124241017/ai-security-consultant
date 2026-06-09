@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>Cross Site Scripting (XSS)</title>
+
+<style>
+
+body{
+    background:#020817;
+    color:white;
+    font-family:"Microsoft JhengHei";
+    margin:0;
+}
+
+.container{
+    width:80%;
+    max-width:1100px;
+    margin:auto;
+    padding:40px 0;
+}
+
+h1{
+    color:#00d4ff;
+    font-size:52px;
+    margin-bottom:30px;
+}
+
+.level{
+    display:inline-block;
+    background:#f97316;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    margin-bottom:25px;
+    font-weight:bold;
+}
+
+.card{
+    background:#08152f;
+    padding:35px;
+    border-radius:20px;
+    margin-bottom:25px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.card p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+.ai-btn{
+
+    background:#06d4ff;
+    color:black;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+
+}
+
+.ai-btn:hover{
+    opacity:.9;
+}
+
+.result{
+
+    background:#08152f;
+    padding:30px;
+    border-radius:15px;
+    margin-top:25px;
+    white-space:pre-wrap;
+    border:1px solid rgba(0,212,255,.15);
+
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+    display:inline-block;
+    margin-top:20px;
+}
+
+.back:hover{
+    color:#38bdf8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Cross Site Scripting (XSS)</h1>
+
+<div class="level">
+High
+</div>
+
+<div class="card">
+
+<h2>攻擊名稱</h2>
+
+<p>
+Cross Site Scripting (XSS)
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>攻擊描述</h2>
+
+<p>
+攻擊者將惡意 JavaScript 程式碼注入網站頁面中。
+
+當使用者瀏覽該頁面時，
+惡意程式將於瀏覽器內執行。
+
+可能造成帳號竊取、Cookie 洩漏、
+網頁內容竄改及釣魚攻擊等風險。
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>常見攻擊方式</h2>
+
+<p>
+Stored XSS（儲存型）<br>
+Reflected XSS（反射型）<br>
+DOM Based XSS（DOM型）<br>
+Cookie竊取<br>
+網頁內容竄改
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>影響範圍</h2>
+
+<p>
+網站會員系統<br>
+電子商務平台<br>
+企業內部網站<br>
+CMS內容管理系統<br>
+論壇與社群平台
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>實際案例</h2>
+
+<p>
+許多大型社群網站曾遭受 XSS 攻擊。
+
+攻擊者透過留言區植入惡意 JavaScript，
+導致大量使用者 Session 被竊取，
+進而造成帳號被接管。
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>防禦措施</h2>
+
+<p>
+HTML Encode<br>
+輸入驗證(Input Validation)<br>
+Content Security Policy (CSP)<br>
+HttpOnly Cookie<br>
+WAF 網頁應用程式防火牆
+</p>
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button type="submit" class="ai-btn">
+🤖 AI分析攻擊手法
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2>AI分析結果</h2>
+
+{{ ai_result }}
+
+</div>
+
+{% endif %}
+
+<a href="/knowledge/attack/" class="back">
+← 返回攻擊手法庫
+</a>
+
+</div>
+
+</body>
+</html>

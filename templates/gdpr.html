@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>GDPR</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei";
+}
+
+body{
+    background:#020817;
+    color:white;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px;
+}
+
+h1{
+    color:#00d4ff;
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    padding:35px;
+    margin-bottom:25px;
+    border-radius:20px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.card p{
+    line-height:2;
+}
+
+.ai-btn{
+    background:#06d4ff;
+    color:black;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.ai-btn:hover{
+    background:#38bdf8;
+}
+
+.result{
+    background:#08152f;
+    padding:25px;
+    margin-top:25px;
+    border-radius:15px;
+    white-space:pre-wrap;
+    line-height:1.8;
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>GDPR</h1>
+
+<div class="card">
+<h2>法規名稱</h2>
+<p>
+General Data Protection Regulation
+（歐盟一般資料保護規則）
+</p>
+</div>
+
+<div class="card">
+<h2>法規目的</h2>
+<p>
+保護歐盟公民個人資料，
+提升個資透明度，
+並規範企業如何蒐集、
+處理與保存個人資料。
+</p>
+</div>
+
+<div class="card">
+<h2>適用範圍</h2>
+<p>
+• 歐盟境內企業<br>
+• 向歐盟居民提供服務之企業<br>
+• 蒐集歐盟居民資料之網站與平台
+</p>
+</div>
+
+<div class="card">
+<h2>重要權利</h2>
+<p>
+• 被遺忘權（Right to be Forgotten）<br>
+• 資料可攜權（Data Portability）<br>
+• 存取權（Right of Access）<br>
+• 更正權（Right to Rectification）
+</p>
+</div>
+
+<div class="card">
+<h2>企業義務</h2>
+<p>
+• 個資保護設計（Privacy by Design）<br>
+• 個資外洩通報（72小時內）<br>
+• 指派 DPO 資料保護官<br>
+• 取得使用者同意
+</p>
+</div>
+
+<div class="card">
+<h2>違規風險</h2>
+<p>
+最高可處：
+
+2000萬歐元
+
+或
+
+全球年營收4%
+
+之罰款。
+</p>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button class="ai-btn">
+🤖 AI分析 GDPR
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2>AI分析結果</h2>
+
+{{ ai_result }}
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="{% url 'law' %}" class="back">
+← 返回法規標準庫
+</a>
+
+</div>
+
+</body>
+</html>

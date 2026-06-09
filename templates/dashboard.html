@@ -1,0 +1,488 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SecGPT Enterprise</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei",sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#020817,#071428,#020817);
+    min-height:100vh;
+    color:white;
+}
+
+.container{
+    max-width:1600px;
+    margin:auto;
+    padding:20px;
+}
+
+/* Header */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo h1{
+    color:#00d4ff;
+    font-size:38px;
+}
+
+.logo span{
+    color:#7dd3fc;
+    font-size:14px;
+}
+
+.user-box{
+    background:#08152f;
+    border:1px solid rgba(0,212,255,.2);
+    padding:15px 25px;
+    border-radius:50px;
+}
+
+.user-box a{
+    color:#00d4ff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* Hero */
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-bottom:25px;
+    align-items:center;
+}
+
+.hero-image{
+    height:380px;
+}
+
+.hero-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(0,212,255,.15);
+}
+
+.hero-text h2{
+    font-size:64px;
+    margin-bottom:15px;
+}
+
+.line{
+    width:80px;
+    height:4px;
+    background:#00d4ff;
+    margin:20px 0;
+}
+
+.hero-text h3{
+    color:#00d4ff;
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    color:#a8b8d8;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.hero-image img{
+    width:100%;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(0,212,255,.15);
+}
+
+/* 卡片 */
+
+.card-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:#08152f;
+    border-radius:25px;
+    overflow:hidden;
+    border:1px solid rgba(0,212,255,.15);
+    transition:.3s;
+
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+
+    height:240px;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#00d4ff;
+    box-shadow:0 0 30px rgba(0,212,255,.2);
+}
+
+.card img{
+    width:40%;
+    height:100%;
+    object-fit:cover;
+}
+
+.card-content{
+    width:60%;
+    padding:35px;
+}
+
+.card-title{
+    font-size:42px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.card-desc{
+    color:#9db0ce;
+    font-size:18px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    width:250px;
+    height:60px;
+
+    border-radius:14px;
+    border:1px solid #00d4ff;
+
+    color:#00d4ff;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:600;
+
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#00d4ff;
+    box-shadow:0 0 30px rgba(0,212,255,.25);
+}
+
+.btn:hover{
+    background:#00d4ff;
+    color:black;
+}
+
+/* 底部圖片 */
+
+.bottom-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    margin-top:25px;
+}
+
+.bottom-card{
+    background:#08152f;
+    border-radius:25px;
+    overflow:hidden;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.bottom-card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    display:block;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    margin-top:30px;
+    color:#64748b;
+    font-size:16px;
+}
+.card:hover,
+.bottom-card:hover{
+    transform:translateY(-5px);
+    border-color:#00d4ff;
+    box-shadow:0 0 30px rgba(0,212,255,.2);
+}
+
+.bottom-card,
+.card{
+    transition:.3s;
+}
+
+@media(max-width:1200px){
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .card-grid{
+        grid-template-columns:1fr;
+    }
+
+    .bottom-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-text h2{
+        font-size:48px;
+    }
+
+}
+body{
+    display:flex;
+    background:#020817;
+    color:white;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:260px;
+    background:#08152f;
+    border-right:1px solid rgba(0,212,255,.2);
+
+    padding:30px 20px;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+    bottom:0;
+}
+
+.sidebar h2{
+    color:#00d4ff;
+    margin-bottom:40px;
+}
+
+.sidebar a{
+    display:block;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:14px 15px;
+
+    margin-bottom:10px;
+
+    border-radius:12px;
+
+    transition:.3s;
+}
+
+.sidebar a:hover{
+    background:#00d4ff;
+    color:black;
+}
+
+.main{
+    margin-left:280px;
+
+    width:100%;
+
+    padding:30px;
+}
+</style>
+
+</head>
+
+<body>
+    <div class="sidebar">
+
+    <h2>🛡 SecGPT</h2>
+
+    <a href="/dashboard/">🏠 首頁</a>
+
+    <a href="/">🤖 AI資安顧問</a>
+
+    <a href="/ai-queries/">📈 今日AI查詢次數</a>
+
+    <a href="/system-status/">🟢 系統狀態</a>
+
+    <a href="/login-logs/">🔐 使用者登入紀錄</a>
+
+<a href="{% url 'incident_analysis' %}">🤖 AI事件分析</a>
+
+    <a href="/knowledge/">📚 資安知識庫</a>
+
+    <a href="/about/">ℹ️ 系統介紹</a>
+
+    <a href="{% url 'feedback' %}">💬 客服留言</a>
+
+    <a href="/logout/">🚪 登出</a>
+
+</div>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div class="logo">
+            <div style="font-size:42px;">🛡</div>
+
+            <div>
+                <h1>AI資安顧問系統</h1>
+                <span>Enterprise</span>
+            </div>
+        </div>
+
+        <div class="user-box">
+
+            👤 {{ user.username }}
+
+            <a href="{% url 'account_settings' %}">帳號設定</a>
+
+            <a href="/logout">登出系統</a>
+
+        </div>
+
+    </div>
+
+    <!-- Hero -->
+
+    <div class="hero">
+
+        <div class="hero-text">
+
+            <h2>
+                歡迎回來，{{ user.username }}
+            </h2>
+
+            <div class="line"></div>
+
+            <h3>
+                AI-Powered Cyber Security Intelligence Platform
+            </h3>
+
+            <p>
+                運用 AI 技術協助您快速洞察風險、
+                強化防護能力，並提供專業資安建議與解決方案。
+            </p>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="{% static '資安盾牌.png' %}">
+
+        </div>
+
+    </div>
+
+    <!-- 功能區 -->
+
+    <div class="card-grid">
+
+        <div class="card">
+
+            <img src="{% static '機器人.png' %}">
+
+            <div class="card-content">
+
+                <div class="card-title">
+                    AI 聊天
+                </div>
+
+                <div class="card-desc">
+                    與 AI 資安顧問進行對話，
+                    獲得即時資安建議與分析。
+                </div>
+
+                <a href="/" class="btn">
+                    進入聊天室 →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="{% static '科技書.png' %}">
+
+            <div class="card-content">
+
+                <div class="card-title">
+                    系統介紹
+                </div>
+
+                <div class="card-desc">
+                    了解平台功能、操作方式及系統特色。
+                </div>
+
+                <a href="/about/" class="btn" target="_self">
+                    查看介紹 →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- 底部圖片 -->
+
+    <div class="bottom-grid">
+
+        <div class="bottom-card">
+
+            <img src="{% static '資安盾牌.png' %}">
+
+        </div>
+
+        <div class="bottom-card">
+
+            <img src="{% static '資安警報.png' %}">
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+
+        SecGPT Enterprise v1.0.0 © 2025
+
+    </div>
+
+</div>
+
+</body>
+</html>

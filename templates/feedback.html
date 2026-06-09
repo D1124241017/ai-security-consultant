@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+<title>客服留言</title>
+
+<style>
+
+body{
+    background:#020817;
+    color:white;
+    font-family:"Microsoft JhengHei";
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:40px;
+}
+
+.title{
+    color:#00d4ff;
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    margin-bottom:20px;
+    background:#020817;
+    color:white;
+    border:1px solid #00d4ff;
+    border-radius:10px;
+    box-sizing:border-box;
+}
+
+textarea{
+    height:200px;
+    resize:none;
+}
+
+.btn{
+    background:#06d4ff;
+    color:black;
+    border:none;
+    padding:15px 30px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+
+.msg{
+    background:#16a34a;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:10px;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+.user-box{
+    margin-bottom:20px;
+    color:#9ca3af;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">
+💬 客服留言
+</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="msg">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="card">
+
+<div class="user-box">
+目前登入帳號：
+<strong>{{ request.user.username }}</strong>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+required>
+
+<label>問題內容</label>
+
+<textarea
+name="message"
+placeholder="請輸入您的問題..."
+required></textarea>
+
+<button
+type="submit"
+class="btn">
+
+送出留言
+
+</button>
+
+</form>
+
+</div>
+
+<a href="/dashboard/" class="back">
+← 返回首頁
+</a>
+
+</div>
+
+</body>
+</html>

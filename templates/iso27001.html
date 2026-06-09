@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>ISO27001</title>
+
+<style>
+
+body{
+    background:#020817;
+    color:white;
+    font-family:"Microsoft JhengHei";
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px;
+}
+
+h1{
+    color:#00d4ff;
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    padding:35px;
+    margin-bottom:25px;
+    border-radius:20px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.card p{
+    line-height:2;
+}
+
+.ai-btn{
+    background:#06d4ff;
+    color:black;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.result{
+    background:#08152f;
+    padding:25px;
+    margin-top:25px;
+    border-radius:15px;
+    white-space:pre-wrap;
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ISO27001</h1>
+
+<div class="card">
+<h2>標準名稱</h2>
+<p>
+ISO/IEC 27001:2022
+<br>
+資訊安全管理系統（ISMS）
+</p>
+</div>
+
+<div class="card">
+<h2>標準介紹</h2>
+<p>
+ISO27001 是國際資訊安全管理標準，
+協助企業建立、維護及持續改善
+資訊安全管理系統（ISMS）。
+</p>
+</div>
+
+<div class="card">
+<h2>核心目標</h2>
+<p>
+• 保護機密性（Confidentiality）<br>
+• 保護完整性（Integrity）<br>
+• 保護可用性（Availability）
+</p>
+</div>
+
+<div class="card">
+<h2>重要控制措施</h2>
+<p>
+• 存取控制<br>
+• 身分驗證<br>
+• 資產管理<br>
+• 風險評估<br>
+• 事件管理<br>
+• 備份管理
+</p>
+</div>
+
+<div class="card">
+<h2>企業導入效益</h2>
+<p>
+• 提升資訊安全成熟度<br>
+• 符合法規要求<br>
+• 降低資安風險<br>
+• 增加客戶信任度
+</p>
+</div>
+
+<div class="card">
+<h2>適用產業</h2>
+<p>
+金融業、科技業、醫療業、
+政府機關、製造業、
+雲端服務提供商等。
+</p>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button class="ai-btn">
+🤖 AI分析 ISO27001
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2>AI分析結果</h2>
+
+{{ ai_result }}
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="/knowledge/" class="back">← 返回知識庫</a>
+
+</div>
+
+</body>
+</html>

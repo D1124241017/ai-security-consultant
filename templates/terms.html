@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>資安術語庫</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei";
+}
+
+body{
+    background:#020817;
+    color:white;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+}
+
+.title{
+    font-size:60px;
+    color:#00d4ff;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-bottom:30px;
+}
+
+.search-box{
+    width:100%;
+    padding:18px;
+    border-radius:15px;
+    border:1px solid rgba(0,212,255,.3);
+    background:#08152f;
+    color:white;
+    margin-bottom:40px;
+    font-size:16px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.card{
+    background:#08152f;
+    border-radius:20px;
+    padding:25px;
+    border:1px solid rgba(0,212,255,.15);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#00d4ff;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.high{
+    background:#f97316;
+    color:white;
+}
+
+.card h2{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#d1d5db;
+    margin-bottom:8px;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 24px;
+    border:1px solid #00d4ff;
+    color:#00d4ff;
+    text-decoration:none;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#00d4ff;
+    color:black;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:40px;
+    color:#00d4ff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    color:white;
+}
+
+@media(max-width:900px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .title{
+        font-size:40px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">
+        📖 資安術語庫
+    </h1>
+
+    <p class="subtitle">
+        查詢常見資安名詞、設備與防護技術說明
+    </p>
+
+    <input
+        type="text"
+        class="search-box"
+        placeholder="搜尋 WAF、IDS、IPS、SOC..."
+    >
+
+    <div class="grid">
+
+        <!-- WAF -->
+
+        <div class="card">
+
+            <span class="badge high">
+                High
+            </span>
+
+            <h2>WAF</h2>
+
+            <p>
+                Web Application Firewall
+            </p>
+
+            <p>
+                網站應用程式防火牆
+            </p>
+
+            <a href="/knowledge/terms/waf/" class="btn">查看詳情</a>
+
+        </div>
+
+        <!-- IDS -->
+
+        <div class="card">
+
+            <span class="badge high">
+                High
+            </span>
+
+            <h2>IDS</h2>
+
+            <p>
+                Intrusion Detection System
+            </p>
+
+            <p>
+                入侵偵測系統
+            </p>
+
+            <a href="/knowledge/terms/ids/" class="btn">
+                查看詳情
+            </a>
+
+        </div>
+
+        <!-- IPS -->
+
+        <div class="card">
+
+            <span class="badge high">
+                High
+            </span>
+
+            <h2>IPS</h2>
+
+            <p>
+                Intrusion Prevention System
+            </p>
+
+            <p>
+                入侵防禦系統
+            </p>
+
+            <a href="/knowledge/terms/ips/" class="btn">
+                查看詳情
+            </a>
+
+        </div>
+
+        <!-- AI術語分析 -->
+
+        <div class="card">
+
+            <span class="badge high">
+                High
+            </span>
+
+            <h2>自行輸入術語</h2>
+
+            <p>
+                輸入任何資安術語
+            </p>
+
+            <p>
+                由 AI 自動解釋與分析
+            </p>
+    <a href="{% url 'incident_analysis' %}" class="btn">查看詳情</a>
+
+        </div>
+
+    </div>
+
+    <a href="/knowledge/" class="back-btn">
+        ← 返回知識庫
+    </a>
+
+</div>
+
+</body>
+</html>

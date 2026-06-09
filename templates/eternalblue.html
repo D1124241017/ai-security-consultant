@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>EternalBlue</title>
+
+<style>
+
+body{
+    background:#020817;
+    color:white;
+    font-family:"Microsoft JhengHei";
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+}
+
+.card{
+    background:#08152f;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+h1{
+    color:#00d4ff;
+}
+
+h2{
+    color:#00d4ff;
+}
+
+.severity{
+    display:inline-block;
+    background:#dc2626;
+    padding:10px 20px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.btn{
+    background:#00d4ff;
+    color:black;
+    border:none;
+    padding:15px 30px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.ai-box{
+    background:#0f172a;
+    margin-top:25px;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid rgba(0,212,255,.3);
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>CVE-2017-0144</h1>
+
+<div class="severity">
+Critical
+</div>
+
+<br><br>
+
+<div class="card">
+
+<h2>漏洞名稱</h2>
+
+<p>
+EternalBlue
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>漏洞描述</h2>
+
+<p>
+Windows SMBv1 協定中的遠端程式碼執行漏洞，
+攻擊者可透過網路直接執行惡意程式碼。
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>影響系統</h2>
+
+<p>
+Windows 7、
+Windows Server 2008、
+Windows Server 2012 等版本。
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>實際案例</h2>
+
+<p>
+2017 年 WannaCry 勒索病毒利用 EternalBlue
+快速感染全球數十萬台電腦。
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>修補建議</h2>
+
+<p>
+安裝 Microsoft MS17-010 安全更新，
+停用 SMBv1。
+</p>
+
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button type="submit" class="btn">
+
+🤖 AI分析此漏洞
+
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="ai-box">
+
+<h2>AI分析結果</h2>
+
+<p style="white-space:pre-wrap;">
+
+{{ ai_result }}
+
+</p>
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="/knowledge/vulnerability/" class="back">
+
+← 返回漏洞知識庫
+
+</a>
+
+</div>
+
+</body>
+</html>

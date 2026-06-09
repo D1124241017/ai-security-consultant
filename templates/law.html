@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>法規標準庫</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei";
+}
+
+body{
+    background:#020817;
+    color:white;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+}
+
+.title{
+    font-size:60px;
+    color:#00d4ff;
+    font-weight:bold;
+}
+
+.subtitle{
+    color:#cbd5e1;
+    margin-top:10px;
+    margin-bottom:30px;
+}
+
+.search{
+    width:100%;
+    padding:18px;
+    background:#08152f;
+    border:1px solid rgba(0,212,255,.25);
+    border-radius:15px;
+    color:white;
+    margin-bottom:35px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.card{
+    background:#08152f;
+    border:1px solid rgba(0,212,255,.2);
+    border-radius:22px;
+    padding:28px;
+    min-height:260px;
+}
+
+.level{
+    display:inline-block;
+    background:#f97316;
+    color:white;
+    padding:10px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    margin-bottom:25px;
+}
+
+.card h2{
+    font-size:34px;
+    margin-bottom:18px;
+}
+
+.card p{
+    color:#e2e8f0;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 25px;
+    border:1px solid #00d4ff;
+    border-radius:10px;
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+.btn:hover{
+    background:#00d4ff;
+    color:black;
+}
+
+.back{
+    display:inline-block;
+    margin-top:35px;
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">⚖️ 法規標準庫</h1>
+
+<p class="subtitle">
+查詢個資法、GDPR、NIST 等資安法規與遵循要求
+</p>
+
+<input
+type="text"
+class="search"
+placeholder="搜尋法規名稱..."
+>
+
+<div class="grid">
+
+    <!-- 個資法 -->
+    <div class="card">
+
+        <div class="level">
+            Taiwan
+        </div>
+
+        <h2>個人資料保護法</h2>
+
+        <p>
+            台灣個人資料保護法（PDPA），
+            規範個人資料蒐集、處理、
+            利用與保護要求。
+        </p>
+
+        <a href="{% url 'pdpa' %}" class="btn">
+            查看詳情
+        </a>
+
+    </div>
+
+    <!-- GDPR -->
+    <div class="card">
+
+        <div class="level">
+            EU
+        </div>
+
+        <h2>GDPR</h2>
+
+        <p>
+            歐盟一般資料保護規則，
+            全球最具影響力的隱私與
+            個資保護法規之一。
+        </p>
+
+        <a href="{% url 'gdpr' %}" class="btn">
+            查看詳情
+        </a>
+
+    </div>
+
+    <!-- NIST -->
+    <div class="card">
+
+        <div class="level">
+            Framework
+        </div>
+
+        <h2>NIST CSF</h2>
+
+        <p>
+            美國國家標準暨技術研究院
+            所制定的資安框架，
+            協助企業建立防護機制。
+        </p>
+
+        <a href="{% url 'nist' %}" class="btn">
+            查看詳情
+        </a>
+
+    </div>
+
+    <!-- AI法規分析 -->
+    <div class="card">
+
+        <div class="level">
+            AI
+        </div>
+
+        <h2>自行輸入法規</h2>
+
+        <p>
+            輸入法規名稱、
+            條文內容或遵循要求，
+            由 AI 協助分析與解讀。
+        </p>
+
+      <a href="{% url 'incident_analysis' %}" class="btn">查看詳情</a>
+
+    </div>
+
+</div>
+
+<a href="{% url 'knowledge' %}" class="back">
+← 返回知識庫
+</a>
+
+</div>
+
+</body>
+</html>

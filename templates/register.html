@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>註冊 - AI資安顧問系統</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Microsoft JhengHei",sans-serif;
+        }
+
+        body{
+            height:100vh;
+
+            background:
+            linear-gradient(
+                rgba(5,15,30,0.85),
+                rgba(5,15,30,0.9)
+            ),
+            url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .register-card{
+
+            width:420px;
+
+            background:rgba(20,25,40,0.92);
+
+            padding:40px;
+
+            border-radius:18px;
+
+            box-shadow:
+            0 0 30px rgba(0,255,255,.15);
+
+            backdrop-filter:blur(10px);
+
+            border:1px solid rgba(0,255,255,.2);
+        }
+
+        .logo{
+
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .logo h1{
+
+            color:#00d4ff;
+            font-size:30px;
+            margin-bottom:10px;
+        }
+
+        .logo p{
+
+            color:#a7b3c7;
+            font-size:14px;
+        }
+
+        .form-group{
+
+            margin-bottom:18px;
+        }
+
+        input{
+
+            width:100%;
+            padding:14px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#111827;
+
+            color:white;
+
+            font-size:15px;
+        }
+
+        input:focus{
+
+            outline:none;
+
+            border:1px solid #00d4ff;
+
+            box-shadow:0 0 10px rgba(0,212,255,.5);
+        }
+
+        .register-btn{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#00d4ff;
+
+            color:#08111f;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:.3s;
+        }
+
+        .register-btn:hover{
+
+            background:#00b8df;
+
+            transform:translateY(-2px);
+        }
+
+        .error{
+
+            color:#ff6b6b;
+            text-align:center;
+            margin-bottom:15px;
+        }
+
+        .login-link{
+            color: #a7b3c7;
+            margin-top:20px;
+            text-align:center;
+        }
+
+        .login-link a{
+
+            color:#00d4ff;
+            text-decoration:none;
+        }
+
+        .login-link a:hover{
+
+            text-decoration:underline;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="register-card">
+
+    <div class="logo">
+
+        <h1>🔐 AI資安顧問</h1>
+
+        <p>Cyber Security Consultant System</p>
+
+    </div>
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+
+            <input
+                type="text"
+                name="username"
+                placeholder="帳號"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <input
+                type="password"
+                name="password"
+                placeholder="密碼"
+                required
+            >
+
+        </div>
+
+        <button
+            type="submit"
+            class="register-btn">
+
+            建立帳號
+
+        </button>
+
+    </form>
+
+    <div class="login-link">
+
+        已有帳號？
+
+        <a href="/login">
+            立即登入
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>攻擊手法庫</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei";
+}
+
+body{
+    background:#020817;
+    color:white;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+}
+
+.header{
+    margin-bottom:40px;
+}
+
+.header h1{
+    color:#00d4ff;
+    font-size:60px;
+}
+
+.header p{
+    color:#cbd5e1;
+    margin-top:10px;
+}
+
+.search-box{
+    width:100%;
+    padding:18px;
+    background:#08152f;
+    border:1px solid rgba(0,212,255,.2);
+    border-radius:15px;
+    color:white;
+    margin-bottom:35px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.card{
+
+    background:#08152f;
+
+    padding:28px;
+
+    border-radius:20px;
+
+    border:1px solid rgba(0,212,255,.15);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:8px 15px;
+
+    border-radius:8px;
+
+    font-weight:bold;
+
+    margin-bottom:20px;
+}
+
+.critical{
+    background:#ef4444;
+}
+
+.high{
+    background:#f97316;
+}
+
+.card h2{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#cbd5e1;
+    margin-bottom:25px;
+}
+
+.btn{
+
+    display:inline-block;
+
+    padding:12px 25px;
+
+    border:1px solid #00d4ff;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    color:#00d4ff;
+}
+
+.btn:hover{
+    background:#00d4ff;
+    color:black;
+}
+
+.back{
+    margin-top:40px;
+}
+
+.back a{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<h1>🎯 攻擊手法庫</h1>
+
+<p>查詢常見攻擊手法與防禦建議</p>
+
+</div>
+
+<input
+class="search-box"
+placeholder="搜尋 SQL Injection、XSS、DDoS..."
+>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="badge critical">
+Critical
+</div>
+
+<h2>SQL Injection</h2>
+
+<p>資料庫注入攻擊</p>
+
+<a href="/knowledge/attack/sqli/" class="btn">
+查看詳情
+</a>
+
+</div>
+
+<div class="card">
+
+<div class="badge high">
+High
+</div>
+
+<h2>Cross Site Scripting</h2>
+
+<p>XSS 跨網站腳本攻擊</p>
+
+<a href="/knowledge/attack/xss/" class="btn">
+查看詳情
+</a>
+
+</div>
+
+<div class="card">
+
+<div class="badge high">
+High
+</div>
+
+<h2>DDoS Attack</h2>
+
+<p>分散式阻斷服務攻擊</p>
+
+<a href="/knowledge/attack/ddos/" class="btn">
+查看詳情
+</a>
+
+</div>
+
+<div class="card">
+
+<div class="badge high">
+High
+</div>
+
+<h2>自行輸入攻擊事件</h2>
+
+<p>AI自動分析攻擊事件</p>
+
+<a href="{% url 'incident_analysis' %}" class="btn">
+查看詳情
+</a>
+
+</div>
+
+</div>
+
+<div class="back">
+
+<a href="/knowledge/">
+← 返回知識庫
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

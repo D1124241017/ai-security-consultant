@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+<meta charset="UTF-8">
+<title>NIST CSF</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei";
+}
+
+body{
+    background:#020817;
+    color:white;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:40px;
+}
+
+h1{
+    color:#00d4ff;
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    padding:35px;
+    margin-bottom:25px;
+    border-radius:20px;
+    border:1px solid rgba(0,212,255,.15);
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.card p{
+    line-height:2;
+}
+
+.ai-btn{
+    background:#06d4ff;
+    color:black;
+    border:none;
+    padding:16px 30px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.ai-btn:hover{
+    background:#38bdf8;
+}
+
+.result{
+    background:#08152f;
+    padding:25px;
+    margin-top:25px;
+    border-radius:15px;
+    white-space:pre-wrap;
+    line-height:1.8;
+}
+
+.back{
+    color:#00d4ff;
+    text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>NIST CSF</h1>
+
+<div class="card">
+<h2>框架名稱</h2>
+<p>
+NIST Cybersecurity Framework
+(NIST 網路安全框架)
+</p>
+</div>
+
+<div class="card">
+<h2>框架介紹</h2>
+<p>
+由美國國家標準與技術研究院
+(NIST) 所制定，
+協助企業建立完整資安治理流程，
+降低資安風險。
+</p>
+</div>
+
+<div class="card">
+<h2>五大核心功能</h2>
+<p>
+• Identify（識別）<br>
+• Protect（保護）<br>
+• Detect（偵測）<br>
+• Respond（回應）<br>
+• Recover（復原）
+</p>
+</div>
+
+<div class="card">
+<h2>適用對象</h2>
+<p>
+政府機關<br>
+金融機構<br>
+科技公司<br>
+製造業<br>
+醫療產業
+</p>
+</div>
+
+<div class="card">
+<h2>導入效益</h2>
+<p>
+• 強化風險管理<br>
+• 建立事件應變流程<br>
+• 提升資安成熟度<br>
+• 符合國際標準要求
+</p>
+</div>
+
+<div class="card">
+<h2>與 ISO27001 關係</h2>
+<p>
+NIST CSF 著重資安治理流程，
+
+ISO27001 著重 ISMS 管理制度，
+
+兩者可搭配導入，
+建立完整資訊安全管理架構。
+</p>
+</div>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button class="ai-btn">
+🤖 AI分析 NIST CSF
+</button>
+
+</form>
+
+{% if ai_result %}
+
+<div class="result">
+
+<h2>AI分析結果</h2>
+
+{{ ai_result }}
+
+</div>
+
+{% endif %}
+
+<br>
+
+<a href="{% url 'law' %}" class="back">
+← 返回法規標準庫
+</a>
+
+</div>
+
+</body>
+</html>

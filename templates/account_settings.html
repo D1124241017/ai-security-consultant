@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+<meta charset="UTF-8">
+<title>帳號設定</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Microsoft JhengHei";
+}
+
+body{
+    background:#020817;
+    color:white;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:40px;
+}
+
+.title{
+    color:#00d4ff;
+    font-size:50px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#08152f;
+    border:1px solid rgba(0,212,255,.15);
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:25px;
+}
+
+.card h2{
+    color:#00d4ff;
+    margin-bottom:20px;
+}
+
+.item{
+    margin-bottom:15px;
+    font-size:18px;
+}
+
+.label{
+    color:#94a3b8;
+}
+
+.value{
+    color:white;
+}
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    background:#020817;
+
+    color:white;
+
+    border:1px solid #00d4ff;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    margin-top:10px;
+}
+
+.btn{
+
+    background:#06d4ff;
+
+    color:black;
+
+    border:none;
+
+    padding:15px 25px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#38bdf8;
+}
+
+.msg{
+
+    background:#16a34a;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+}
+
+.error{
+
+    background:#dc2626;
+
+    color:white;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    margin-bottom:20px;
+}
+
+.back-btn{
+
+    display:inline-block;
+
+    margin-top:10px;
+
+    background:#06d4ff;
+
+    color:black;
+
+    padding:15px 25px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+}
+
+.back-btn:hover{
+    background:#38bdf8;
+}
+
+p{
+    margin-top:10px;
+    margin-bottom:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 class="title">
+⚙️ 帳號設定
+</h1>
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        {% if message.tags == 'error' %}
+
+            <div class="error">
+                {{ message }}
+            </div>
+
+        {% else %}
+
+            <div class="msg">
+                {{ message }}
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+{% endif %}
+
+<!-- 帳號資訊 -->
+
+<div class="card">
+
+<h2>帳號資訊</h2>
+
+<div class="item">
+<span class="label">使用者名稱：</span>
+<span class="value">{{ user.username }}</span>
+</div>
+
+<div class="item">
+<span class="label">Email：</span>
+<span class="value">{{ user.email }}</span>
+</div>
+
+<div class="item">
+<span class="label">註冊時間：</span>
+<span class="value">{{ user.date_joined }}</span>
+</div>
+
+<div class="item">
+<span class="label">最後登入：</span>
+<span class="value">{{ user.last_login }}</span>
+</div>
+
+</div>
+
+<!-- 修改 Email -->
+
+<div class="card">
+
+<h2>修改 Email</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="hidden"
+name="action"
+value="email">
+
+<p>新 Email</p>
+
+<input
+type="email"
+name="email"
+value="{{ user.email }}"
+required>
+
+<br><br>
+
+<button type="submit" class="btn">
+更新 Email
+</button>
+
+</form>
+
+</div>
+
+<!-- 修改密碼 -->
+
+<div class="card">
+
+<h2>修改密碼</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="hidden"
+name="action"
+value="password">
+
+<p>舊密碼</p>
+
+<input
+type="password"
+name="old_password"
+required>
+
+<p>新密碼</p>
+
+<input
+type="password"
+name="new_password"
+required>
+
+<p>確認新密碼</p>
+
+<input
+type="password"
+name="confirm_password"
+required>
+
+<br><br>
+
+<button type="submit" class="btn">
+更新密碼
+</button>
+
+</form>
+
+</div>
+
+<a href="/dashboard/" class="back-btn">
+← 返回首頁
+</a>
+
+</div>
+
+</body>
+</html>
