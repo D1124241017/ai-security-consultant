@@ -11,6 +11,7 @@
 
 # from langchain.chains.retrieval_qa.base import RetrievalQA
 # API KEY
+import os
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 
